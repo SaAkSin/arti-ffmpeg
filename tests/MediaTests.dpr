@@ -19,7 +19,21 @@ const
 
 var
   Failures: Integer = 0;
-  Dir: string;
+  Dir, DivisionAtStart: string;
+
+{ Which exception a division by zero raises, or its result }
+function Division: string;
+var
+  Zero: Double;
+begin
+  Zero := 0;
+  try
+    Result := FloatToStr(1 / Zero);
+  except
+    on E: Exception do
+      Result := E.ClassName;
+  end;
+end;
 
 procedure Check(const Name: string; Good: Boolean; const Found: string = '');
 begin
@@ -242,22 +256,13 @@ procedure TestErrors;
 
 var
   Text: string;
-  Zero: Double;
 begin
   Check('no such file', Pos('is not there', ErrorOf('nothing.mp4', False)) > 0);
   Text := ErrorOf('broken.mp4', False);
   Check('no media', Pos('cannot be opened: Invalid data', Text) > 0, Text);
   Check('a song has no picture', Pos('There is no video', ErrorOf('cover.mp3', True)) > 0);
-  { The program still notices its own mistakes. }
-  Zero := 0;
-  Text := '';
-  try
-    Text := FloatToStr(1 / Zero);
-  except
-    on EZeroDivide do
-      Text := 'exception';
-  end;
-  CheckText('division by zero', 'exception', Text);
+  { The program still notices its own mistakes, in the way of this system. }
+  CheckText('division by zero', DivisionAtStart, Division);
 end;
 
 var
@@ -267,6 +272,7 @@ var
 begin
   SetMultiByteConversionCodePage(CP_UTF8);
   SetMultiByteRTLFileSystemCodePage(CP_UTF8);
+  DivisionAtStart := Division;
   if not HasFFmpeg(Problem) then
   begin
     WriteLn('FAIL ', Problem);

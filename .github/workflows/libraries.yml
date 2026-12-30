@@ -69,6 +69,8 @@ jobs:
         include:
           - platform: macos-arm64
             runner: macos-15
+            # The virtual Macs with Intel have no decoder that VideoToolbox could use.
+            options: --system
           - platform: macos-x64
             runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
@@ -98,7 +100,7 @@ jobs:
         run: |
           export FPCFLAGS="-XR$(xcrun --show-sdk-path)"
           export ARTI_FFMPEG_HEADERS="$PWD/build/ffmpeg/headers"
-          tests/run-media.sh --system
+          tests/run-media.sh ${{ matrix.options }}
 
   test-linux64:
     needs: linux64
