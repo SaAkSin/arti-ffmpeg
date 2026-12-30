@@ -1,9 +1,48 @@
 {
   "name": "saaksin/arti-ffmpeg",
   "license": "MIT",
-  "platforms": ["linux64"],
+  "platforms": [
+    "macos",
+    "linux64",
+    "win64"
+  ],
   "compiler": "3.2.4",
   "studio": "0.2.2",
-  "units": ["src"],
-  "packages": ["packages/ArtiFFmpegComponents.dpk"]
+  "libraries": [
+    {
+      "name": "ffmpeg",
+      "unit": "ArtiFFmpeg.Lib",
+      "license": "LGPL-2.1-or-later",
+      "files": {
+        "macos-arm64": {
+          "version": "9.1",
+          "system": "11.0",
+          "url": "https://github.com/SaAkSin/arti-ffmpeg/releases/download/ffmpeg-9.1-1/macos-arm64.tar.gz",
+          "hash": "sha256:1e361f254d52573acaf0a7f7412fd7d68b4a218452be9d71533bcaaa52ad9d50"
+        },
+        "macos-x64": {
+          "version": "9.1",
+          "system": "11.0",
+          "url": "https://github.com/SaAkSin/arti-ffmpeg/releases/download/ffmpeg-9.1-1/macos-x64.tar.gz",
+          "hash": "sha256:9d7e0e44ee514a3539a935643f122fefdd837eabecbb7673c65a139d4dcec665"
+        },
+        "linux64": {
+          "version": "9.1",
+          "url": "https://github.com/SaAkSin/arti-ffmpeg/releases/download/ffmpeg-9.1-1/linux64.tar.gz",
+          "hash": "sha256:2e959b728aa5509e1b6cdffcd6fd62f0753c0cc72595052dd3f38ce29d320f6d"
+        },
+        "win64": {
+          "version": "9.1",
+          "url": "https://github.com/SaAkSin/arti-ffmpeg/releases/download/ffmpeg-9.1-1/win64.tar.gz",
+          "hash": "sha256:0f5336064554f559ad564c19f2ac0f8a5924f6373837af5de04afce6aafebfe2"
+        }
+      }
+    }
+  ],
+  "units": [
+    "src"
+  ],
+  "packages": [
+    "packages/ArtiFFmpegComponents.dpk"
+  ]
 }
