@@ -122,7 +122,7 @@ jobs:
         run: |
           mkdir build/ffmpeg/linux64
           tar xzf build/ffmpeg/linux64.tar.gz -C build/ffmpeg/linux64
-          readelf -d build/ffmpeg/linux64/libavcodec.so.* | grep -F 'ORIGIN'
+          ! readelf -d build/ffmpeg/linux64/*.so.* | grep -E 'RPATH|RUNPATH'
           objdump -T build/ffmpeg/linux64/*.so.* | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1
           ARTI_FFMPEG_HEADERS="$PWD/build/ffmpeg/headers" tests/run-media.sh
 

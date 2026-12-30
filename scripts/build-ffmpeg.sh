@@ -83,8 +83,7 @@ case $PLATFORM in
     printf 'Name: ffnvcodec\nDescription: headers\nVersion: %s\nCflags: -I%s\n' "${NVIDIA_TAG#n}" "$INCLUDE" \
       > "$WORK/config/ffnvcodec.pc"
     export PKG_CONFIG_LIBDIR="$WORK/config"
-    set -- "$@" --enable-vaapi --enable-ffnvcodec --enable-nvdec --enable-cuvid --enable-nvenc \
-      --extra-ldsoflags="-Wl,-rpath,'\$\$ORIGIN'"
+    set -- "$@" --enable-vaapi --enable-ffnvcodec --enable-nvdec --enable-cuvid --enable-nvenc
     NEEDED="VAAPI NVDEC H264_VAAPI_HWACCEL H264_NVDEC_HWACCEL H264_VAAPI_ENCODER H264_NVENC_ENCODER"
     FILES='lib/lib*.so.*'
     ;;
@@ -109,6 +108,7 @@ echo "$PLATFORM: make..."
 make -j "$JOBS" > make.log 2>&1 || { grep 'rror' make.log | head -20 >&2; tail -20 make.log >&2; exit 1; }
 make install DESTDIR="$WORK/installed" > install.log 2>&1
 
+# They have no search path: ArtiFFmpeg.Lib opens them in the order in which they need each other.
 # One file for each library, under the name by which the others ask for it: libavutil.so.61, libavutil.61.dylib
 for FILE in "$WORK"/installed/arti-ffmpeg/$FILES; do
   case ${FILE##*/} in
@@ -118,9 +118,9 @@ for FILE in "$WORK"/installed/arti-ffmpeg/$FILES; do
 done
 cd "$WORK/result"
 case $PLATFORM in
-  linux64) strip --strip-unneeded -- * ;;
-  win64) x86_64-w64-mingw32-strip --strip-unneeded -- * ;;
-  macos-*) strip -x -- *; codesign --force -s - -- * ;;
+  linux64) strip --strip-unneeded ./* ;;
+  win64) x86_64-w64-mingw32-strip --strip-unneeded ./* ;;
+  macos-*) strip -x ./*; codesign --force -s - ./* ;;
 esac
 cp "$OUT/source/COPYING.LGPLv2.1" COPYING.LGPLv2.1.txt
 {
@@ -129,9 +129,9 @@ cp "$OUT/source/COPYING.LGPLv2.1" COPYING.LGPLv2.1.txt
   echo "Options of configure for $PLATFORM:"
   sed 's/^/  /' "$WORK/options"
 } > NOTICE.txt
-chmod 644 -- *
+chmod 644 ./*
 export LC_ALL=C
-COPYFILE_DISABLE=1 tar --format ustar -czf "$OUT/$PLATFORM.tar.gz" -- *
+COPYFILE_DISABLE=1 tar --format ustar -czf "$OUT/$PLATFORM.tar.gz" *
 # As "arti library pack" counts it
 for NAME in *; do
   echo "$(sum "$NAME")  $NAME"
