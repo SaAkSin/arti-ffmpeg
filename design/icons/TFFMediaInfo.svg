@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round">
+  <!-- A strip of film, and what there is to know about it -->
+  <rect x="1.5" y="3.5" width="17" height="15" rx="1.5" fill="#FFFFFF" stroke="#485A70"/>
+  <path d="M5.5 3.5 V18.5 M14.5 3.5 V18.5 M1.5 8.5 H5.5 M1.5 13.5 H5.5 M14.5 8.5 H18.5" fill="none" stroke="#485A70"/>
+  <rect x="5.5" y="3.5" width="9" height="15" fill="#2078C8" stroke="#485A70"/>
+  <circle cx="17" cy="17" r="5.5" fill="#F5B82E" stroke="#485A70"/>
+  <path d="M17 16.5 V19.5" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="17" cy="14" r="1.05" fill="#FFFFFF"/>
+</svg>

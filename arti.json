@@ -1,0 +1,9 @@
+{
+  "name": "saaksin/arti-ffmpeg",
+  "license": "MIT",
+  "platforms": ["linux64"],
+  "compiler": "3.2.4",
+  "studio": "0.2.2",
+  "units": ["src"],
+  "packages": ["packages/ArtiFFmpegComponents.dpk"]
+}

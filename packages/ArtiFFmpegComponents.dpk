@@ -1,0 +1,16 @@
+package ArtiFFmpegComponents;
+
+{$DESCRIPTION 'Arti FFmpeg: says what is in videos and sounds, and takes thumbnails out of them'}
+
+requires
+  rtl,
+  vcl,
+  designide;
+
+contains
+  FFmpegReg in '../design/FFmpegReg.pas',
+  ArtiFFmpeg.Components in '../src/ArtiFFmpeg.Components.pas',
+  ArtiFFmpeg.Lib in '../src/ArtiFFmpeg.Lib.pas',
+  ArtiFFmpeg.Media in '../src/ArtiFFmpeg.Media.pas';
+
+end.

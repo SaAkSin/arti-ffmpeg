@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round">
+  <!-- One picture out of a strip of film -->
+  <rect x="1.5" y="2.5" width="14" height="13" rx="1.5" fill="#FFFFFF" stroke="#485A70"/>
+  <path d="M4.5 2.5 V15.5 M12.5 2.5 V15.5 M1.5 6.8 H4.5 M1.5 11.2 H4.5 M12.5 6.8 H15.5" fill="none" stroke="#485A70"/>
+  <rect x="8.5" y="9.5" width="14" height="12" rx="1" fill="#FFFFFF" stroke="#485A70"/>
+  <rect x="10.5" y="11.5" width="10" height="8" fill="#8CC8F0"/>
+  <circle cx="18" cy="13.7" r="1.2" fill="#F5B82E"/>
+  <path d="M10.5 19.5 L13.8 14.8 L16.2 17.6 L17.6 16.2 L20.5 19.5 Z" fill="#3C9A5F"/>
+</svg>

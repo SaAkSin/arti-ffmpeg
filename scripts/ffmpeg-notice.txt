@@ -1,0 +1,16 @@
+This program uses libraries of the FFmpeg project (https://ffmpeg.org) under the GNU Lesser General Public License,
+version 2.1 or later. The full text is in COPYING.LGPLv2.1.txt. The FFmpeg project does not endorse this program.
+
+FFmpeg @VERSION@, commit @COMMIT@ of https://github.com/FFmpeg/FFmpeg, without changes. The files are avutil,
+swresample, swscale, avcodec and avformat. They were built by scripts/build-ffmpeg.sh of
+https://github.com/SaAkSin/arti-ffmpeg. The complete source code, with that script, is in the same release as these
+files: https://github.com/SaAkSin/arti-ffmpeg/releases
+
+You may replace these libraries with others of the same version that you have built yourself. The parts under the GPL
+and the parts that are not free are not in them.
+
+The library for Windows contains zlib (C) 1995-2024 Jean-loup Gailly and Mark Adler. The libraries for Linux were built
+with headers of libva (C) Intel Corporation and of NVIDIA's codec interface, both under the MIT License. They contain no
+code of these.
+
+Some formats, such as H.264, H.265 and AAC, may be covered by patents. This license does not cover those.
