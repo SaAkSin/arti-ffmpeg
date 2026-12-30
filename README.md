@@ -3,7 +3,11 @@
 
 [FFmpeg](https://ffmpeg.org) 9.1을 씁니다. 영상은 **운영체제의 디코더**로 풀고, 운영체제가 못 하는 파일만 FFmpeg의 디코더로 풉니다. 찾는 말: 동영상, 비디오, 미디어 정보, 썸네일, 미리 보기 그림, 앨범 표지, video, media info, thumbnail, ffprobe, `TFFMediaInfo`, `TFFThumbnailer`.
 
-> **아직 배포 전입니다.** 라이브러리의 릴리스가 만들어지고 `arti.json`에 주소가 적힌 뒤에 버전을 냅니다. 변환과 재생은 다음 단계입니다.
+## 설치
+
+프로젝트 폴더에서 `arti add saaksin/arti-ffmpeg`을 실행합니다. 저장소를 직접 받았다면 아띠 스튜디오의 **Component > Install Packages...**에서 **Add File...**을 누르고 `packages/ArtiFFmpegComponents.dpk`를 고릅니다.
+
+FFmpeg은 따로 설치하지 않습니다. 아띠 스튜디오 0.2.2 이상에서 이 컴포넌트를 쓰는 프로그램을 빌드하면 라이브러리가 함께 들어갑니다. IDE 밖에서 컴파일했으면 `arti bundle <프로그램>`을 실행합니다. 받는 크기는 9~11MB, 앱에서 차지하는 크기는 25MB쯤입니다.
 
 ## 사용 예
 
